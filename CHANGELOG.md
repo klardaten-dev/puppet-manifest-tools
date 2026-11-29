@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.1
+- Fixed: `apply($targets) { ... }` blocks in Bolt plans (also with `_catch_errors`/`_noop` options, as a value or
+  inside `return()`) were parse errors that turned the rest of the plan red.
+- Fixed: variables assigned inside a lambda body (`parallelize($t) |$target| { $fqdn = run_command(...) }`) were
+  reported as legacy facts.
+- Fixed: `1.each |$i| { }` was lexed as one number.
+- Plans in `plans/` directories are now part of the test corpus (Bolt, peadm, pe_xl, provision: 296 plans, 0 false
+  errors).
+- New: if the plugin causes an IDE error, the error dialog offers **Report on GitHub (opens browser)**: a pre-filled
+  issue you can read and edit before submitting. The plugin itself sends nothing (see PRIVACY.md).
+
 ## 1.6.0
 hiera.yaml support (the rules follow Puppet's / OpenVox's own Hiera loader):
 - Errors for what makes Puppet reject a Hiera 5 `hiera.yaml`, so that every lookup of the environment or module fails:
