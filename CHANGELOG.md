@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.6.2
+Puppet-language functions and type aliases (`functions/*.pp`, `types/*.pp`) are now part of the test corpus
+(963 files from 47 repositories incl. Wikimedia operations-puppet: 0 parse errors). Fixed:
+- Hash entries without braces in type parameters (`Struct['title' => String, Optional['x'] => Integer]`) were parse
+  errors.
+- `return { status => $s }` (a call with a hash literal) was parsed as a resource.
+- A resource as a value (`$rsc = concat { $path: ... }`, as in functions returning `Type[Concat]`) was a parse error.
+- Regular expressions spanning several lines (`Pattern[/(?x: ... )/]`) were not recognised; Puppet allows them.
+- `environment`, `site`, `unit`, `application` and similar words were treated as keywords in values such as
+  `Enum[environment, site]`; Puppet 8 / OpenVox read them as plain names.
+- A method call on a selector (`$x ? { ... }.split(/\s+/)`), hash entries without braces in arrays
+  (`[aliases => [...], route => {...}]`), `type`/`function` as array values and a comma right after a resource title
+  (`$dir:, ensure => directory`) were parse errors.
+- If a project contains two copies of a module (e.g. a vendored module and a fork in `site/`), "Unknown attribute"
+  checked against one copy picked at random; an attribute is now only reported if no copy declares it.
+- Incremental highlighting no longer restarts at a division `/`, which could briefly mis-highlight it as a regex.
+
 ## 1.6.1
 - Fixed: `apply($targets) { ... }` blocks in Bolt plans (also with `_catch_errors`/`_noop` options, as a value or
   inside `return()`) were parse errors that turned the rest of the plan red.
