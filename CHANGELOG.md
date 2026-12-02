@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.3
+Tested on three large control repositories (Wikimedia operations-puppet, GOV.UK govuk-puppet, Mozilla build-puppet:
+4,700 manifests, functions and templates). Fixed:
+- `cron`, `mount`, `host`, `ssh_authorized_key`, `yumrepo`, `augeas` and the other types shipped inside
+  puppet-agent / openvox-agent were reported as "Cannot find defined type" when the project also has a module of the
+  same name.
+- `name => ...` on built-in types (e.g. `exec { 'x': name => $cmd }`) was reported as an unknown attribute; Puppet
+  accepts `name` for every type (it sets the namevar).
+- Bare words with hyphens (`monitoring_docs_url(some-page-anchor)`, `case $host { web-01: ... }`) were parse errors;
+  Puppet reads them as one word.
+
 ## 1.6.2
 Puppet-language functions and type aliases (`functions/*.pp`, `types/*.pp`) are now part of the test corpus
 (963 files from 47 repositories incl. Wikimedia operations-puppet: 0 parse errors). Fixed:
