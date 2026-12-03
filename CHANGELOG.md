@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.7.0
+Hiera values are checked against the data type of the class parameter they set:
+- New warning when a value in Hiera data can't match the type of the class parameter it sets by automatic parameter
+  lookup. Puppet doesn't convert these values and fails the whole catalog ("parameter 'port' expects a String value,
+  got Integer"), often only on the few nodes that use that hierarchy level. Examples: `8080` (an Integer in YAML) for a
+  `String`, `'true'` (a String) for a `Boolean`, a single value for an `Array`, `70000` for `Stdlib::Port`, `running`
+  for `Enum['present', 'absent']`, an element of the wrong type inside an array or hash, a key a `Struct` doesn't
+  allow. Type aliases from the project's `types/` directories are resolved.
+- Quick fixes: quote the value, remove the quotes, wrap a single value in a list (offered only when the result
+  matches the type).
+- Only certain mismatches are reported. `%{alias()}`, YAML values whose type isn't obvious (`0755`, `1_000`, dates),
+  `Sensitive`, aliases that aren't in the project, keys with `convert_to`/`knockout_prefix` lookup options and
+  parameters passed by `class { 'x': ... }` declarations are skipped.
+- Tested on 1,649 Hiera data files with 7,000 values for typed class parameters (Wikimedia operations-puppet, GOV.UK,
+  example42 psick and 18 Vox Pupuli, Puppetlabs and Foreman modules): 3 reports, all real mismatches.
+
 ## 1.6.3
 Tested on three large control repositories (Wikimedia operations-puppet, GOV.UK govuk-puppet, Mozilla build-puppet:
 4,700 manifests, functions and templates). Fixed:

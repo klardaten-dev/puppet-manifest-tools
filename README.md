@@ -29,7 +29,9 @@ Puppet 8 no longer provides legacy (Facter 2 style) facts by default. The plugin
 - Hiera data (`data/`, `hieradata/`): keys such as `ntp::servers` link to the class parameter they set by automatic
   parameter lookup (go to declaration, find usages, rename together with the parameter); keys that set no parameter of a
   class in your project (typos, removed parameters, which Puppet silently ignores) are flagged with a "did you mean" fix;
-  `class::parameter` keys complete in data files and inside `lookup('...')`; `lookup('key')` jumps to the data files
+  `class::parameter` keys complete in data files and inside `lookup('...')`; `lookup('key')` jumps to the data files; values that don't
+  match the parameter's data type (`8080` for a `String`, `'true'` for a `Boolean`, a word missing from an `Enum`, a
+  value outside `Integer[1, 65535]`), which make Puppet fail to compile the catalog, are flagged with quote/unquote/list fixes
 - hiera-eyaml (`*.eyaml` and encrypted values in Hiera data): long `ENC[PKCS7,...]` ciphertexts fold to `ENC[PKCS7,…]`;
   errors for values Hiera won't decrypt and passes to Puppet as text (missing `]`, non-base64 characters, truncated
   PKCS7 ciphertext, checked without any key) and for decrypted `DEC::PKCS7[...]!` blocks left in a file; a warning when
