@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.1
+Faster in large projects:
+- Classes, defined types, functions and type aliases are found through an index instead of walking every manifest of the
+  project after each change. In a control repository with 3,250 manifests (Wikimedia operations-puppet), the first
+  highlighting of a file went from 2.9 s to 0.9 s, re-highlighting after an edit in another file from 360 ms to 150 ms,
+  and memory use dropped by about a third (measured in a test environment; your numbers will differ).
+- Project-wide Hiera data (keys, `lookup()` calls, `lookup_options`, type aliases) is no longer rebuilt on edits that
+  can't affect it.
+- No change in what is reported: the same findings as 1.7.0 on 3,250 manifests, functions and plans.
+
 ## 1.7.0
 Hiera values are checked against the data type of the class parameter they set:
 - New warning when a value in Hiera data can't match the type of the class parameter it sets by automatic parameter
