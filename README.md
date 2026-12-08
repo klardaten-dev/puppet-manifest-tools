@@ -21,7 +21,8 @@ Puppet 8 no longer provides legacy (Facter 2 style) facts by default. The plugin
 - Go to declaration, find usages and rename for classes, defined types, functions, parameters and variables across the
   project (`include`, `Class['x']`, `class { 'x': }`, `$module::class::var`)
 - Inspections: unknown attributes, invalid values (`ensure => runing`), duplicate attributes, missing classes / defined
-  types in your own modules, removed syntax (`import`, node inheritance)
+  types in your own modules, removed syntax (`import`, node inheritance), unknown variables (they fail the catalog
+  since Puppet 8 turned on `strict_variables`), with a "did you mean" fix
 - Quick documentation (Ctrl+Q / F1) for resource types, attributes, functions and facts
 - EPP templates (`*.epp`): the Puppet code in `<% %>` tags gets the same highlighting, legacy-fact checks and quick
   fixes, completion and navigation as manifests; template parameters (`<%- | String $name | -%>`) resolve and complete;

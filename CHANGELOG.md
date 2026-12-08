@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.8.0
+New inspection **Unknown variable**:
+- Since Puppet 8 (and OpenVox), `strict_variables` is on by default, so a reference to a variable that doesn't exist
+  fails the whole catalog instead of evaluating to `undef`. The inspection reports plain `$name` references and
+  `"${name}"` / `"$name"` interpolations that aren't a parameter or assignment of an enclosing lambda, class, defined
+  type, plan or function (including inherited classes), a fact, or a top-scope/node variable of the project. Typos get a
+  "did you mean" quick fix.
+- Custom facts from `lib/facter` and `facts.d` in the project are recognized, and `defined('$x') ? { true => $x }`
+  guards are respected. Variables your ENC sets (e.g. Foreman parameters) can be ignored with a quick fix or listed in the inspection settings.
+  Not checked: `$::x`, qualified names, Bolt `apply` blocks, EPP templates without a parameter tag, classes whose parent
+  class isn't in the project.
+- Tested on about 8,500 manifests, functions, plans and templates from 89 public repositories: no reports in 73 Forge
+  modules (they test with strict mode), and real bugs in large control repositories, e.g. a misspelled `$try__sleep`
+  and `"${org}"` instead of `"${config::org}"`.
+- Fix: a line starting with `[` (e.g. `[$host, $port] = split($x, ':')`) is a new statement, not an index into the
+  previous line's value.
+
 ## 1.7.1
 Faster in large projects:
 - Classes, defined types, functions and type aliases are found through an index instead of walking every manifest of the
